@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Valentine ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Dancing Script',cursive;
+background:linear-gradient(#ffd6e8,#fff);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+}
+
+/* floating hearts */
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 6s infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-100vh);}
+}
+
+/* popup */
+.popup{
+background:url("bg.jpg");
+background-size:cover;
+background-position:center;
+padding:40px;
+border-radius:25px;
+box-shadow:0 0 25px hotpink;
+text-align:center;
+display:flex;
+flex-direction:column;
+align-items:center;
+min-width:300px;
+backdrop-filter:blur(4px);
+transition:opacity 1s ease;
+}
+
+.popup h1{
+background:rgba(255,255,255,0.7);
+padding:10px 20px;
+border-radius:15px;
+font-size:38px;
+color:#ff1493;
+text-shadow:0 0 8px pink;
+}
+
+.cute{
+width:170px;
+border-radius:20px;
+margin-bottom:15px;
+box-shadow:0 0 15px pink;
+}
+
+/* buttons */
+.buttons{
+display:flex;
+gap:20px;
+margin-top:20px;
+}
+
+button{
+font-family:'Dancing Script',cursive;
+font-size:20px;
+padding:10px 20px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+width:120px;
+}
+
+.blush{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(255,105,180,0.15);
+opacity:0;
+pointer-events:none;
+transition:opacity 1s ease;
+z-index:999;
+}
+
+.burst{
+position:fixed;
+font-size:22px;
+pointer-events:none;
+animation:burst 1.3s forwards;
+}
+
+@keyframes burst{
+0%{transform:scale(0);opacity:1;}
+100%{transform:translate(var(--x),var(--y)) scale(1.2);opacity:0;}
+}
+
+#yes{
+background:#ff69b4;
+color:white;
+box-shadow:0 0 10px hotpink;
+}
+
+#no{
+background:lightgray;
+position:relative;
+transition:all 0.9s cubic-bezier(.22,.61,.36,1);
+}
+
+
+
+/* gallery */
+.gallery{
+display:none;
+width:100vw;
+height:100vh;
+padding:40px 20px;
+background:linear-gradient(135deg,#ffe0ef,#ffd6e8);
+flex-direction:column;
+align-items:center;
+opacity:0;
+transition:opacity 1s ease;
+overflow-y:auto;
+}
+
+.message{
+font-size:32px;
+color:#ff1493;
+margin-bottom:25px;
+text-align:center;
+text-shadow:0 0 10px pink;
+}
+
+/* collage layout */
+.collage{
+width:100%;
+max-width:1000px;
+margin:0 auto;
+display:grid;
+grid-template-columns: repeat(3, 1fr);
+grid-auto-rows:220px;
+gap:20px;
+}
+
+.collage img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:28px;
+padding:8px;
+background:white;
+box-shadow:0 12px 25px rgba(255,105,180,0.35);
+transition:0.3s ease;
+}
+
+/* hero photo */
+.collage .big{
+grid-column: span 2;
+grid-row: span 2;
+}
+
+.collage img:hover{
+transform:scale(1.03);
+}
+
+/* signature */
+.signature{
+margin-top:30px;
+font-size:18px;
+color:#ff69b4;
+opacity:0.8;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="blush" id="blush"></div>
+
+<div class="popup" id="popup">
+
+<img src="cute.png" class="cute">
+
+<h1>Will you be my Valentine? 💖</h1>
+
+<div class="buttons">
+<button id="yes">YES 💘</button>
+<button id="no">NO 😭</button>
+</div>
+
+</div>
+
+<div class="gallery" id="gallery">
+
+<div class="message">
+Yayyy you accepted 🥰❤️ You make my world brighter every single day.
+</div>
+
+<div class="collage">
+
+<img class="big" src="photos/20251225_132458.jpg">
+
+<img src="photos/20251225_132535.jpg">
+<img src="photos/20251225_132538.jpg">
+<img src="photos/20251225_133024.jpeg">
+<img src="photos/20251225_133107.jpeg">
+
+</div>
+
+<div class="signature">Made with ❤️ by Rohan</div>
+
+</div>
+
+<script>
+
+const popup=document.getElementById("popup");
+const gallery=document.getElementById("gallery");
+const noBtn=document.getElementById("no");
+
+/* NO dodge */
+
+/* Controlled NO dodge */
+
+const noTexts = [
+"NO 😭",
+"Are you sure? 🥺",
+"Think again 😏",
+"You can't catch me 😝",
+"Still no 😌",
+"Why though? 😭",
+"Hehe nope 😜",
+"Okay wait 😳",
+"Fine I'll think... 🫣"
+];
+
+let dodgeCount = 0;
+let initialized = false;
+
+noBtn.addEventListener("mouseover", ()=>{
+
+    dodgeCount++;
+
+    // Make absolute only once
+    if(!initialized){
+        const rect = noBtn.getBoundingClientRect();
+        noBtn.style.position = "absolute";
+        noBtn.style.left = rect.left + "px";
+        noBtn.style.top = rect.top + "px";
+        initialized = true;
+    }
+
+    if(dodgeCount < noTexts.length){
+        noBtn.innerText = noTexts[dodgeCount];
+    }
+
+    let scale = 1 - dodgeCount * 0.04;
+    if(scale < 0.55) scale = 0.55;
+
+    let rotate = (Math.random()*20)-10;
+
+    const padding = 120; // SAFE BORDER FROM SCREEN EDGE
+
+    const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+    const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+    const minX = padding;
+    const minY = padding;
+
+    const randomX = Math.max(minX, Math.min(Math.random()*(maxX-minX)+minX, maxX));
+    const randomY = Math.max(minY, Math.min(Math.random()*(maxY-minY)+minY, maxY));
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+
+    noBtn.style.transform = `scale(${scale}) rotate(${rotate}deg)`;
+
+    if(dodgeCount > 10){
+        noBtn.innerText = "Okay fine 😭";
+        noBtn.style.background="#ffb6c1";
+    }
+
+    if(dodgeCount > 15){
+        noBtn.style.opacity="0";
+        setTimeout(()=>{
+            noBtn.style.display="none";
+        },900);
+    }
+
+});
+
+
+
+/* floating hearts */
+for(let i=0;i<20;i++){
+let heart=document.createElement("div");
+heart.innerHTML="❤️";
+heart.className="heart";
+heart.style.left=Math.random()*100+"%";
+heart.style.animationDuration=(Math.random()*5+3)+"s";
+document.body.appendChild(heart);
+}
+
+/* YES click */
+document.getElementById("yes").onclick=()=>{
+
+popup.style.opacity=0;
+
+setTimeout(()=>{
+popup.style.display="none";
+gallery.style.display="flex";
+gallery.style.opacity=1;
+},800);
+
+};
+
+</script>
+
+</body>
+</html>
